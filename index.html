@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(11%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(41%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3ES%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#7b1465">
+<meta name="description" content="Social Studies Interactive Quiz Game | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/social-studies-interactive-quiz-game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Social Studies Interactive Quiz Game">
+<meta property="og:title" content="Social Studies Interactive Quiz Game">
+<meta property="og:description" content="Social Studies Interactive Quiz Game | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/social-studies-interactive-quiz-game/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsocial-studies-interactive-quiz-game%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Social Studies Interactive Quiz Game">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Social Studies Interactive Quiz Game">
+<meta name="twitter:description" content="Social Studies Interactive Quiz Game | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fsocial-studies-interactive-quiz-game%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Social Studies Interactive Quiz Game">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Studies Interactive Quiz Game</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --primary-hover: #4338ca;
+    --secondary: #0ea5e9;
+    --success: #10b981;
+    --danger: #ef4444;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #e0e7ff 0%, #f0f9ff 100%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .game-container {
+    background: var(--card);
+    width: 100%;
+    max-width: 720px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .header {
+    background: var(--primary);
+    color: white;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .header h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .toggle-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+
+  .toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .toggle-btn.off {
+    opacity: 0.5;
+    text-decoration: line-through;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 30px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .stat-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .streak-badge {
+    color: #ea580c;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: #e2e8f0;
+    width: 100%;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--secondary);
+    width: 0%;
+    transition: width 0.4s ease;
+  }
+
+  .content {
+    padding: 35px 30px;
+  }
+
+  .chapter-tag {
+    display: inline-block;
+    background: #e0e7ff;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .question-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 24px;
+    white-space: pre-line;
+  }
+
+  .options-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .option-btn {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eef2ff;
+    transform: translateY(-2px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .option-btn.correct {
+    background: #dcfce7;
+    border-color: var(--success);
+    color: #065f46;
+    font-weight: 700;
+    animation: pulse 0.4s ease;
+  }
+
+  .option-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: #991b1b;
+    animation: shake 0.4s ease;
+  }
+
+  .option-letter {
+    background: white;
+    border: 1px solid #cbd5e1;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .feedback-area {
+    margin-top: 24px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+  }
+
+  .feedback-area.show {
+    display: flex;
+  }
+
+  .feedback-area.correct-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+  }
+
+  .feedback-area.wrong-box {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+  }
+
+  .next-btn, .start-btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    flex-shrink: 0;
+  }
+
+  .next-btn:hover, .start-btn:hover {
+    background: var(--primary-hover);
+  }
+
+  .next-btn:active, .start-btn:active {
+    transform: scale(0.97);
+  }
+
+  .screen {
+    text-align: center;
+    padding: 45px 30px;
+  }
+
+  .screen h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: var(--primary);
+  }
+
+  .screen p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    line-height: 1.6;
+  }
+
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: #eef2ff;
+    border: 6px solid var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+  }
+
+  .score-circle span {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .score-circle small {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
+  canvas#confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="game-container">
+  <div class="header">
+    <h1>Social Studies Challenge</h1>
+    <div class="controls">
+      <button id="sfxToggle" class="toggle-btn" title="Toggle Sound Effects">SFX: ON</button>
+      <button id="voiceToggle" class="toggle-btn" title="Toggle Voice Compliments">Voice: ON</button>
+    </div>
+  </div>
+
+  <!-- Start Screen -->
+  <div id="startScreen" class="screen">
+    <h2>India Relief & Economy Quiz</h2>
+    <p>Test your knowledge of India's Geography, Monsoons, Standard Time, and Economic Sectors with live sound effects and voice encouragement!</p>
+    <button id="startBtn" class="start-btn">Start Challenge</button>
+  </div>
+
+  <!-- Quiz Screen -->
+  <div id="quizScreen" style="display: none;">
+    <div class="stats-bar">
+      <div class="stat-badge">Question: <span id="qCounter">1 / 19</span></div>
+      <div class="stat-badge streak-badge">Streak: <span id="streakCount">0</span></div>
+      <div class="stat-badge">Score: <span id="scoreCount">0</span></div>
+    </div>
+    <div class="progress-bar">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+
+    <div class="content">
+      <div id="chapterTag" class="chapter-tag">Chapter 1: India - Relief Features</div>
+      <div id="questionText" class="question-text">Loading question...</div>
+      <div id="optionsGrid" class="options-grid"></div>
+
+      <div id="feedbackArea" class="feedback-area">
+        <div>
+          <strong id="feedbackTitle">Awesome!</strong>
+          <div id="feedbackDetail" style="font-size: 0.92rem; margin-top: 4px;"></div>
+        </div>
+        <button id="nextBtn" class="next-btn">Next Question</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Screen -->
+  <div id="resultScreen" class="screen" style="display: none;">
+    <h2>Challenge Complete!</h2>
+    <div class="score-circle">
+      <span id="finalScore">0</span>
+      <small id="finalPercent">0%</small>
+    </div>
+    <p id="finalMessage">Great effort!</p>
+    <button id="restartBtn" class="start-btn">Play Again</button>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "Match the following:\n(1) Loo winds — (A) Temperate zone\n(2) North-East monsoons — (B) Heavy rainfall to Coromandal coast\n(3) Region north of Tropic of Cancer — (C) Hot winds in northern plains\n(4) South-West monsoons — (D) Heavy rainfall along West coast",
+      options: [
+        "1-A, 2-B, 3-C, 4-D",
+        "1-D, 2-C, 3-B, 4-A",
+        "1-C, 2-B, 3-A, 4-D",
+        "1-C, 2-B, 3-D, 4-A"
+      ],
+      answer: 2,
+      explanation: "Loo winds are hot northern winds (1-C), NE monsoons bring rain to Coromandal coast (2-B), north of Tropic of Cancer is Temperate (3-A), and SW monsoons hit the West coast (4-D)."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "The northern edge of the Deccan Plateau is formed by the...",
+      options: [
+        "Nilgiri mountains",
+        "Satpura mountains",
+        "Himalayan mountains",
+        "Western ghats"
+      ],
+      answer: 1,
+      explanation: "The Satpura Range forms the northern boundary of the triangular Deccan Plateau."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "The Standard Meridian for India is...",
+      options: [
+        "82°30' W. Longitude",
+        "82°30' E. Longitude",
+        "23°30' W. Longitude",
+        "23°30' E. Longitude"
+      ],
+      answer: 1,
+      explanation: "82°30' East Longitude passes near Mirzapur and sets Indian Standard Time (IST)."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "Udagamandalam is also popularly called...",
+      options: [
+        "Kodaikanal",
+        "Ooty",
+        "Gulmarg",
+        "Nainital"
+      ],
+      answer: 1,
+      explanation: "Udagamandalam, located in the Nilgiri hills of Tamil Nadu, is famous as Ooty."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "The Coromandal coast is situated primarily in the state of...",
+      options: [
+        "Tamil Nadu",
+        "Kerala",
+        "Karnataka",
+        "Maharashtra"
+      ],
+      answer: 0,
+      explanation: "The southeastern coastal region in Tamil Nadu is known as the Coromandal coast."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "Which coastal region touches Goa?",
+      options: [
+        "Konkan coast",
+        "Canara coast",
+        "Utkal coast",
+        "Malabar coast"
+      ],
+      answer: 0,
+      explanation: "The Konkan coast stretches along Maharashtra and Goa."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "Which of these hills are NOT part of the Purvanchal ranges?",
+      options: [
+        "Naga Hills",
+        "Patkai Hills",
+        "Manipur Hills",
+        "Annamalai Hills"
+      ],
+      answer: 3,
+      explanation: "Annamalai Hills are located in South India (Western Ghats), whereas Naga, Patkai, and Manipur hills are in the Northeast (Purvanchal)."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "Example of a Peninsular river is...",
+      options: [
+        "Ganga river",
+        "Indus river",
+        "Brahmaputra river",
+        "Godavari river"
+      ],
+      answer: 3,
+      explanation: "Godavari is the largest Peninsular river; Ganga, Indus, and Brahmaputra are Himalayan rivers."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "The Eastern part of the Indo-Gangetic plain was formed mainly by which river?",
+      options: [
+        "Ganga",
+        "Brahmaputra",
+        "Indus",
+        "Yamuna"
+      ],
+      answer: 1,
+      explanation: "The Brahmaputra river valley forms the eastern section of the northern plains (Assam)."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "The Indian Standard Time (IST) is ______ to Greenwich Mean Time (GMT).",
+      options: [
+        "5½ hours ahead",
+        "5½ hours back",
+        "12 hours ahead",
+        "5 hours back"
+      ],
+      answer: 0,
+      explanation: "Because India lies at 82°30' East, IST is 5 hours and 30 minutes ahead of GMT."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "The Malabar coast exists mostly in the state of...",
+      options: [
+        "Karnataka",
+        "Kerala",
+        "Tamil Nadu",
+        "Andhra Pradesh"
+      ],
+      answer: 1,
+      explanation: "The southwestern coastline along Kerala is known as the Malabar coast."
+    },
+    {
+      chapter: "Chapter 1: India - Relief Features",
+      q: "Himadri is also known as the...",
+      options: [
+        "Greater Himalayas",
+        "Lesser Himalayas",
+        "Shiwaliks",
+        "Outer Himalayas"
+      ],
+      answer: 0,
+      explanation: "The northernmost and highest Himalayan range is called Himadri or the Greater Himalayas."
+    },
+    {
+      chapter: "Chapter 3: Production and Employment",
+      q: "People working below their potential (e.g., a college graduate working as a factory helper) is called...",
+      options: [
+        "Seasonal unemployment",
+        "Underemployment",
+        "Organised employment",
+        "Industrial growth"
+      ],
+      answer: 1,
+      explanation: "Underemployment occurs when people are apparently working, but at less than their full potential."
+    },
+    {
+      chapter: "Chapter 3: Production and Employment",
+      q: "Which sector consists of small-scale units that do NOT run under government control or strict rules?",
+      options: [
+        "Public sector",
+        "Organised sector",
+        "Unorganised sector",
+        "Corporate sector"
+      ],
+      answer: 2,
+      explanation: "The unorganised sector comprises small, scattered units largely outside government regulation."
+    },
+    {
+      chapter: "Chapter 3: Production and Employment",
+      q: "According to the 2011-12 Sector Table, what was the share of the Agricultural sector in Gross Domestic Product (GDP)?",
+      options: [
+        "49%",
+        "16%",
+        "26%",
+        "58%"
+      ],
+      answer: 1,
+      explanation: "In 2011-12, Agriculture contributed 16% to GDP while employing 49% of the workforce."
+    },
+    {
+      chapter: "Chapter 3: Production and Employment",
+      q: "According to the 2011-12 Sector Table, which sector had the highest contribution (58%) to GDP?",
+      options: [
+        "Agriculture",
+        "Industry",
+        "Services",
+        "Mining"
+      ],
+      answer: 2,
+      explanation: "The Services sector contributed 58% of India's GDP in 2011-12."
+    },
+    {
+      chapter: "Chapter 3: Production and Employment",
+      q: "Based on the Employment Pie Chart (Agriculture 49%, Services 27%, Industry 24%), which sector provides the LEAST employment?",
+      options: [
+        "Agriculture (49%)",
+        "Services (27%)",
+        "Industry (24%)",
+        "All provide equal employment"
+      ],
+      answer: 2,
+      explanation: "The Industry sector provides the lowest share of employment at 24%."
+    },
+    {
+      chapter: "Chapter 3: Production and Employment",
+      q: "Why does the agriculture sector continue to employ the largest share of workers (49%)?",
+      options: [
+        "It offers the highest salaries",
+        "Insufficient job opportunities in other sectors and lower education requirements",
+        "Government mandates farming for everyone",
+        "Services sector refuses to hire workers"
+      ],
+      answer: 1,
+      explanation: "Lack of enough jobs in industry/services and lower formal education requirements keep workers in agriculture."
+    },
+    {
+      chapter: "Chapter 3: Production and Employment",
+      q: "Which of the following is a major reason for the decreasing share of the agricultural sector today?",
+      options: [
+        "Excessive rainfall everywhere",
+        "Insufficient irrigation facilities and traditional farming methods",
+        "Too much modern machinery",
+        "Declining population"
+      ],
+      answer: 1,
+      explanation: "High population pressure, insufficient irrigation, and traditional methods limit agricultural growth."
+    }
+  ];
+
+  const compliments = [
+    "Brilliant work! You nailed it!",
+    "Fantastic! You're a geography and economics whiz!",
+    "Spot on! Keep that momentum rolling!",
+    "Impressive! Your knowledge shines bright!",
+    "Superb! That was completely effortless!",
+    "Way to go! You are unstoppable!",
+    "Outstanding answer! Pure genius!",
+    "Magnificent! You really know your stuff!"
+  ];
+
+  const encouragements = [
+    "Good try! Keep going, you'll get the next one!",
+    "Almost had it! Every mistake is a step toward mastery.",
+    "Don't worry, stay sharp for the next question!"
+  ];
+
+  let currentIdx = 0;
+  let score = 0;
+  let streak = 0;
+  let sfxEnabled = true;
+  let voiceEnabled = true;
+
+  // Web Audio API Synthesizer for Sound Effects
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx;
+
+  function initAudio() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function playCorrectSFX() {
+    if (!sfxEnabled) return;
+    initAudio();
+    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.08);
+      gain.gain.setValueAtTime(0.18, audioCtx.currentTime + i * 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.08 + 0.35);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + i * 0.08);
+      osc.stop(audioCtx.currentTime + i * 0.08 + 0.35);
+    });
+  }
+
+  function playWrongSFX() {
+    if (!sfxEnabled) return;
+    initAudio();
+    const notes = [240, 190];
+    notes.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.14);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime + i * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.14 + 0.3);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + i * 0.14);
+      osc.stop(audioCtx.currentTime + i * 0.14 + 0.3);
+    });
+  }
+
+  function playVictorySFX() {
+    if (!sfxEnabled) return;
+    initAudio();
+    const fanfare = [523.25, 523.25, 523.25, 659.25, 783.99, 659.25, 1046.50];
+    const times = [0, 0.12, 0.24, 0.36, 0.52, 0.68, 0.84];
+    fanfare.forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + times[i]);
+      gain.gain.setValueAtTime(0.2, audioCtx.currentTime + times[i]);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + times[i] + 0.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + times[i]);
+      osc.stop(audioCtx.currentTime + times[i] + 0.4);
+    });
+  }
+
+  // Speech Synthesis for Voice Compliments
+  function speak(text) {
+    if (!voiceEnabled || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1.05;
+    utterance.pitch = 1.15;
+    utterance.volume = 1.0;
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = voices.find(v => v.lang.includes('en') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Female')));
+    if (preferred) utterance.voice = preferred;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  // Confetti Particle Effect
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti(count = 60) {
+    const colors = ['#4f46e5', '#10b981', '#f59e0b', '#ec4899', '#0ea5e9'];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        vx: (Math.random() - 0.5) * 16,
+        vy: (Math.random() - 0.7) * 16,
+        size: Math.random() * 8 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 80
+      });
+    }
+  }
+
+  function updateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, idx) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.4;
+      p.life--;
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+      if (p.life <= 0) particles.splice(idx, 1);
+    });
+    requestAnimationFrame(updateConfetti);
+  }
+  updateConfetti();
+
+  // UI Elements
+  const startScreen = document.getElementById('startScreen');
+  const quizScreen = document.getElementById('quizScreen');
+  const resultScreen = document.getElementById('resultScreen');
+  const sfxToggle = document.getElementById('sfxToggle');
+  const voiceToggle = document.getElementById('voiceToggle');
+
+  sfxToggle.addEventListener('click', () => {
+    sfxEnabled = !sfxEnabled;
+    sfxToggle.textContent = `SFX: ${sfxEnabled ? 'ON' : 'OFF'}`;
+    sfxToggle.classList.toggle('off', !sfxEnabled);
+  });
+
+  voiceToggle.addEventListener('click', () => {
+    voiceEnabled = !voiceEnabled;
+    voiceToggle.textContent = `Voice: ${voiceEnabled ? 'ON' : 'OFF'}`;
+    voiceToggle.classList.toggle('off', !voiceEnabled);
+    if (!voiceEnabled) window.speechSynthesis.cancel();
+  });
+
+  document.getElementById('startBtn').addEventListener('click', startGame);
+  document.getElementById('restartBtn').addEventListener('click', startGame);
+  document.getElementById('nextBtn').addEventListener('click', () => {
+    currentIdx++;
+    if (currentIdx < questions.length) {
+      loadQuestion();
+    } else {
+      showResults();
+    }
+  });
+
+  function startGame() {
+    initAudio();
+    currentIdx = 0;
+    score = 0;
+    streak = 0;
+    startScreen.style.display = 'none';
+    resultScreen.style.display = 'none';
+    quizScreen.style.display = 'block';
+    speak("Welcome to the Social Studies Challenge! Let's begin!");
+    loadQuestion();
+  }
+
+  function loadQuestion() {
+    const qData = questions[currentIdx];
+    document.getElementById('qCounter').textContent = `${currentIdx + 1} / ${questions.length}`;
+    document.getElementById('scoreCount').textContent = score;
+    document.getElementById('streakCount').textContent = streak;
+    document.getElementById('progressFill').style.width = `${((currentIdx) / questions.length) * 100}%`;
+
+    document.getElementById('chapterTag').textContent = qData.chapter;
+    document.getElementById('questionText').textContent = qData.q;
+
+    const optionsGrid = document.getElementById('optionsGrid');
+    optionsGrid.innerHTML = '';
+
+    const feedbackArea = document.getElementById('feedbackArea');
+    feedbackArea.className = 'feedback-area';
+
+    const letters = ['A', 'B', 'C', 'D'];
+    qData.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'option-btn';
+      btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+      btn.addEventListener('click', () => handleAnswer(idx, btn));
+      optionsGrid.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(selectedIdx, btnElement) {
+    const qData = questions[currentIdx];
+    const allBtns = document.querySelectorAll('.option-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    const feedbackArea = document.getElementById('feedbackArea');
+    const feedbackTitle = document.getElementById('feedbackTitle');
+    const feedbackDetail = document.getElementById('feedbackDetail');
+
+    if (selectedIdx === qData.answer) {
+      btnElement.classList.add('correct');
+      score += 10;
+      streak++;
+      document.getElementById('scoreCount').textContent = score;
+      document.getElementById('streakCount').textContent = streak;
+
+      playCorrectSFX();
+      launchConfetti(45);
+
+      const praise = compliments[Math.floor(Math.random() * compliments.length)];
+      const streakNote = streak >= 3 ? ` That's ${streak} in a row!` : '';
+      speak(praise + streakNote);
+
+      feedbackTitle.textContent = praise;
+      feedbackDetail.textContent = qData.explanation;
+      feedbackArea.className = 'feedback-area show correct-box';
+    } else {
+      btnElement.classList.add('wrong');
+      allBtns[qData.answer].classList.add('correct');
+      streak = 0;
+      document.getElementById('streakCount').textContent = streak;
+
+      playWrongSFX();
+      const enc = encouragements[Math.floor(Math.random() * encouragements.length)];
+      speak(enc);
+
+      feedbackTitle.textContent = "Not quite!";
+      feedbackDetail.textContent = qData.explanation;
+      feedbackArea.className = 'feedback-area show wrong-box';
+    }
+
+    document.getElementById('nextBtn').textContent =
+      currentIdx === questions.length - 1 ? "See Final Score" : "Next Question";
+  }
+
+  function showResults() {
+    quizScreen.style.display = 'none';
+    resultScreen.style.display = 'block';
+    document.getElementById('progressFill').style.width = '100%';
+
+    const maxScore = questions.length * 10;
+    const pct = Math.round((score / maxScore) * 100);
+    document.getElementById('finalScore').textContent = `${score}/${maxScore}`;
+    document.getElementById('finalPercent').textContent = `${pct}% Accuracy`;
+
+    let msg = "";
+    if (pct >= 80) {
+      msg = "Phenomenal performance! You've mastered India's Relief Features and Economic Sectors!";
+      launchConfetti(140);
+      playVictorySFX();
+    } else if (pct >= 50) {
+      msg = "Solid job! A quick review of the chapters and you'll be hitting 100%!";
+      playCorrectSFX();
+    } else {
+      msg = "Great practice session! Play again to sharpen your score!";
+    }
+
+    document.getElementById('finalMessage').textContent = msg;
+    speak(`You scored ${score} out of ${maxScore}. ${msg}`);
+  }
+</script>
+</body>
+</html>
+
